@@ -529,11 +529,17 @@ main {
   line-height: 1.6;
 }
 
-.legal a {
+.legal a,
+.legal button {
   display: inline-block;
   padding: 12px 0;
   text-decoration: underline;
   text-underline-offset: 0.22em;
+}
+
+.legal button {
+  margin-left: 22px;
+  cursor: pointer;
 }
 
 @media (max-width: 899px) {

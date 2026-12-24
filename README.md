@@ -62,6 +62,7 @@ Se for para outro endereço, troque o `site` em `js/config.js` e o `og:image` no
 | `js/vestir.js` | troca nome, cor, cidade e horas antes de a página nascer, e confere o que vem no link |
 | `js/pedidos.js` | pedidos do balcão, exemplos, minutos de bancada e buscas sem resultado |
 | `js/inicio.js`, `catalogo.js`, `bike.js`, `cabe.js`, `comparar.js`, `oficina.js`, `sacola.js`, `loja.js`, `sua-loja.js`, `balcao.js` | uma tela ou seção cada |
+| `js/feito-por-ewerton.js` | a caixinha "Site feito pelo Éwerton". Não depende do resto: serve em qualquer projeto |
 | `css/base.css` | cores, letra, botões e campos |
 
 ## Licenças
