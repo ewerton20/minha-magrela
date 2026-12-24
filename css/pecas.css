@@ -1,0 +1,414 @@
+/* Minha Magrela
+   pecas.css: o que se repete nas telas. Palco da bike, card, opções e serviços.
+   Regra da casa: a bike é sempre maior que a placa em que ela está. */
+
+/* palco: 3:2, chão a 93% da altura ---------------------------------- */
+.palco {
+  --tamanho: 0.97; /* bike um pouco menor, encolhendo a partir do chão: o pneu continua apoiado */
+
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  scale: var(--tamanho);
+  transform-origin: 50% 93%;
+}
+
+.palco img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* sombra de contato: --x e --y vêm da roda, --r do raio */
+.palco i {
+  position: absolute;
+  left: calc(var(--x) - var(--r) * 0.78);
+  top: var(--y);
+  width: calc(var(--r) * 1.56);
+  height: 5.4%;
+  transform: translateY(-58%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(12, 16, 22, 0.62),
+    rgba(12, 16, 22, 0.24) 50%,
+    transparent
+  );
+}
+
+/* selo de bike usada, na mesma linguagem da placa */
+.selo {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 3px 8px 2px;
+  border-radius: 4px;
+  background: var(--azul);
+  color: var(--branco);
+  font-size: 13px;
+  font-weight: 680;
+  font-stretch: var(--esguia);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* card -------------------------------------------------------------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 999px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cartao .palco img,
+.cartao .palco i {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* placas: a chapa cinza atrás da bike começa abaixo do guidão, para a bike ficar maior que ela */
+.grade-placas {
+  gap: clamp(14px, 1.8vw, 26px) clamp(16px, 2.2vw, 28px);
+}
+
+.grade-placas .palco::before {
+  content: "";
+  position: absolute;
+  inset: 27% 0 0;
+  border-radius: var(--canto-bloco);
+  background: var(--gelo);
+  transition: background-color var(--rapido);
+}
+
+.grade-placas .cartao-texto {
+  padding-top: 14px;
+}
+
+/* rua: cada fileira de bikes para na mesma calçada, que atravessa a tela.
+   Todo card desenha a calçada inteira; elas caem uma em cima da outra e viram uma só. */
+.grade-rua {
+  isolation: isolate;
+  row-gap: clamp(26px, 3vw, 44px);
+}
+
+.grade-rua .cartao::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -100vw;
+  right: -100vw;
+  height: 13px;
+  margin-top: 62%; /* 93% da altura do palco, que é 2/3 da largura do card */
+  border-top: 3px solid var(--asfalto);
+  background: var(--cinza);
+}
+
+.grade-rua .palco {
+  scale: calc(var(--real, 1) * var(--tamanho));
+  transform-origin: 50% 93%;
+}
+
+.grade-rua .cartao-texto {
+  padding: 14px clamp(16px, 2.2vw, 28px) 0 0;
+}
+
+@media (max-width: 599px) {
+  .grade-rua .cartao-texto {
+    padding-right: 0;
+  }
+}
+
+.cartao-texto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cartao-nome {
+  font-size: 1.12rem;
+  font-weight: 640;
+  line-height: 1.25;
+  color: var(--asfalto);
+}
+
+.cartao-nome a {
+  text-decoration: none;
+}
+
+.cartao-nome a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--canto-bloco);
+}
+
+.cartao-nome a:focus-visible {
+  outline: none;
+}
+
+.cartao-nome a:focus-visible::after {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.cartao-resumo {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--texto-leve);
+  text-wrap: pretty;
+}
+
+.cartao-pe {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.cartao .preco {
+  display: block;
+  font-size: 1.95rem;
+}
+
+.cartao-pe small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--texto-leve);
+  font-variant-numeric: tabular-nums;
+}
+
+.cartao .botao {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+
+.cartao > .selo {
+  position: absolute;
+  top: 8px;
+  left: 0;
+}
+
+.cartao .marca {
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: 0;
+  padding-right: 8px;
+}
+
+/* só com mouse: no toque o card ficaria marcado depois de soltar */
+@media (hover: hover) {
+  .cartao:hover .palco img {
+    transform: translateX(2.2%);
+  }
+
+  .cartao:hover .palco i {
+    transform: translate(14%, -58%);
+  }
+
+  .grade-placas .cartao:hover .palco::before {
+    background: var(--cinza);
+  }
+
+  .cartao:hover .cartao-nome a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .marca:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .opcao:hover > span {
+    box-shadow: inset 0 0 0 2px var(--azul);
+  }
+}
+
+/* Comparar: caixinha que liga e desliga */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--azul);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.marca-caixa {
+  display: grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--azul);
+  border-radius: 5px;
+  background: var(--branco);
+  transition: background-color var(--rapido);
+}
+
+.marca-caixa .ic {
+  width: 16px;
+  height: 16px;
+  stroke-width: 3.4;
+  color: var(--branco);
+  opacity: 0;
+}
+
+.marca[aria-pressed="true"] .marca-caixa {
+  background: var(--azul);
+}
+
+.marca[aria-pressed="true"] .marca-caixa .ic {
+  opacity: 1;
+}
+
+/* opções de escolher uma (3 perguntas, dia, hora, pagamento) --------- */
+.opcao {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcao > span {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: var(--canto-botao);
+  background: var(--branco);
+  color: var(--azul);
+  font-size: 16px;
+  font-weight: 580;
+  line-height: 1.2;
+  transition:
+    background-color var(--rapido),
+    color var(--rapido),
+    box-shadow var(--rapido);
+}
+
+.opcao input:checked + span {
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.opcao input:focus-visible + span {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* lista de serviços -------------------------------------------------- */
+.servicos li + li {
+  border-top: 1.5px solid var(--azul-fio);
+}
+
+.servico {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 14px;
+  min-height: 52px;
+  font-weight: 580;
+  cursor: pointer;
+}
+
+.servico input,
+.caixa {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--azul);
+  border-radius: 6px;
+  background: var(--branco) center / 18px no-repeat;
+  cursor: pointer;
+  transition: background-color var(--rapido);
+}
+
+.servico input:checked,
+.caixa:checked {
+  background-color: var(--azul);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.700 4.700L19.500 7'/%3E%3C/svg%3E");
+}
+
+.servico:hover input {
+  box-shadow: 0 0 0 4px var(--azul-fio);
+}
+
+.servico-preco {
+  font-weight: 700;
+  color: var(--azul);
+  font-stretch: var(--media);
+}
+
+.servicos-fixos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  font-weight: 580;
+}
+
+/* depois de mandar o pedido ------------------------------------------- */
+.enviado {
+  padding: 14px 16px 12px;
+  border-radius: var(--canto-botao);
+  background: var(--branco);
+}
+
+.enviado p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.enviado strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 760;
+  font-stretch: var(--esguia);
+  line-height: 1.2;
+  color: var(--azul);
+}
+
+.enviado-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 12px;
+}

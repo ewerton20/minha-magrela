@@ -1,0 +1,962 @@
+/* Minha Magrela
+   inicio.css: a abertura e as seções da página inicial. */
+
+/* abertura ---------------------------------------------------------
+   Tudo nasce de duas medidas: a largura da palavra MAGRELA (--tit)
+   e a largura da bike (--bike). A placa, o poste e o chão são frações
+   da bike, então a cena inteira encolhe junta. */
+.abertura {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.abertura-grade {
+  --margem: max(var(--respiro), (100cqw - var(--largura)) / 2);
+  --tit: clamp(300px, 32.4cqw, 580px);
+  --vao: clamp(20px, 3cqw, 46px);
+  --cabe-largura: 100cqw - var(--margem) - var(--tit) - var(--vao);
+  --cabe-altura: (100svh - var(--topo) - var(--pe, 0px) - 58px) * 1.235;
+  --bike: max(460px, min(980px, var(--cabe-largura), var(--cabe-altura)));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tit);
+  column-gap: var(--vao);
+  align-items: end;
+  padding-right: var(--margem);
+}
+
+.cena {
+  position: relative;
+  justify-self: end;
+  width: var(--bike);
+  height: calc(var(--bike) * 0.81);
+}
+
+.losango {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(var(--bike) * 0.035);
+  width: calc(var(--bike) * 0.775);
+  height: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.poste {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--bike) * 0.03);
+  height: calc(var(--bike) * 0.2);
+  transform: translateX(-50%);
+  background: #97a0ad;
+  box-shadow: inset calc(var(--bike) * 0.009) 0 0 #b4bcc7;
+}
+
+.magrela {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: calc(var(--bike) * -0.01922); /* o chão da foto fica um pouco acima da borda dela */
+  width: 100%;
+  aspect-ratio: 1722 / 1009;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.magrela.puxando {
+  cursor: grabbing;
+}
+
+.magrela img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.magrela .quadro {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.magrela .roda {
+  will-change: transform;
+}
+
+/* medidas de js/hero.js em % do palco, para a cena existir antes do JS */
+.magrela .roda-tras {
+  left: 0.674%;
+  top: 32.507%;
+  width: 38.211%;
+}
+
+.magrela .roda-frente {
+  left: 60.714%;
+  top: 31.556%;
+  width: 38.467%;
+}
+
+.magrela .sombra {
+  position: absolute;
+  top: 95.4%;
+  height: 3.6%;
+  width: 27%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(12, 16, 22, 0.72),
+    rgba(12, 16, 22, 0.3) 48%,
+    transparent
+  );
+}
+
+.magrela .sombra-tras {
+  left: 6.3%;
+}
+
+.magrela .sombra-frente {
+  left: 66.4%;
+}
+
+.abertura-texto {
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(26px, 3.6cqw, 52px);
+}
+
+.abertura h1 {
+  width: max-content;
+  font-size: calc(var(--tit) / 3.64);
+  font-weight: 850;
+  font-stretch: var(--magra);
+  line-height: 0.87;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--azul);
+  margin-left: -0.035em; /* tira a folga lateral do M, para alinhar com o texto */
+}
+
+.abertura h1 span {
+  display: block;
+  width: max-content;
+  font-stretch: var(--titulo-l2, 62%);
+  font-size: var(--titulo-t2, 1em);
+}
+
+.abertura h1 span + span {
+  margin-top: var(--entre-linhas, 0);
+}
+
+.abertura h1 span:empty {
+  display: none;
+}
+
+/* as duas linhas fecham na mesma largura: MINHA normal, MAGRELA fininha */
+.abertura h1 span:first-child {
+  font-stretch: var(--titulo-l1, 98.6%);
+  font-size: var(--titulo-t1, 1em);
+}
+
+/* antes de a bike chegar o título ocupa o lugar dela, largo (ver js/abertura.js) */
+.vai-entrar .magrela,
+.vai-entrar .sombra-na-placa {
+  visibility: hidden;
+}
+
+.vai-entrar .abertura h1 {
+  transform: translateX(calc(var(--tit) * -0.81));
+}
+
+.vai-entrar .abertura h1 span {
+  font-stretch: 125%;
+}
+
+.abertura .sub {
+  margin-top: 0.62em;
+  font-size: clamp(1.2rem, 1.86cqw, 1.72rem);
+  font-weight: 740;
+  font-stretch: var(--esguia);
+  line-height: 1.15;
+  color: var(--azul);
+}
+
+.abertura .conta {
+  margin-top: 8px;
+  max-width: 27em;
+  color: var(--texto-leve);
+  text-wrap: pretty;
+}
+
+.abertura .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* o chão: uma calçada que cruza a tela */
+.calcada {
+  border-top: 3px solid var(--asfalto);
+  background: var(--cinza);
+  font-size: 15px;
+}
+
+.calcada .miolo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  min-height: 50px;
+}
+
+.calcada-convite {
+  color: var(--texto-leve);
+}
+
+@container (max-width: 759px) {
+  .abertura-grade {
+    --tit: calc(100cqw - 2 * var(--respiro));
+    --bike: min(104cqw, 560px);
+
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+  }
+
+  .cena {
+    justify-self: center;
+  }
+
+  .abertura-texto {
+    padding: 22px var(--respiro) 34px;
+  }
+
+  .abertura .acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .abertura .acoes .botao {
+    padding-inline: 8px;
+  }
+
+  .abertura .acoes .botao-contorno .ic {
+    display: none;
+  }
+
+  .vai-entrar .abertura h1 {
+    transform: none;
+  }
+
+  .calcada-convite {
+    display: none;
+  }
+}
+
+/* seções ------------------------------------------------------------ */
+.secao {
+  padding-block: var(--secao) 0;
+}
+
+.sem-js {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: var(--canto-bloco);
+  background: var(--gelo);
+}
+
+.depois {
+  margin-top: clamp(32px, 4vw, 48px);
+  text-align: center;
+}
+
+/* nossos modelos: uma bike de cada tipo na mesma calçada da abertura.
+   A coluna de cada uma tem a largura real dela (--real), então todas ficam na mesma escala. */
+.modelos-nota {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--texto-leve);
+}
+
+.modelos {
+  --placa: 134px;
+
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  margin-top: clamp(4px, 1vw, 16px);
+  padding-inline: max(var(--respiro) * 0.6, (100% - 1560px) / 2);
+}
+
+.modelos::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--placa);
+  border-top: 3px solid var(--asfalto);
+  background: var(--cinza);
+}
+
+.modelos li {
+  flex: var(--real) 1 0;
+  min-width: 0;
+}
+
+.modelos a {
+  position: relative;
+  display: block;
+  color: var(--azul);
+  text-align: center;
+  text-decoration: none;
+}
+
+/* o palco passa um pouco da coluna porque a foto tem folga dos lados; o chão dele fica a 93% */
+.modelo-bike {
+  display: block;
+  width: 107%;
+  margin: 0 -3.5% -5%;
+}
+
+.modelo-bike img {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modelo-texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--placa);
+  padding: clamp(18px, 2.4vw, 34px) 8px 0;
+}
+
+.modelo-texto strong {
+  font-size: clamp(1.7rem, 1rem + 1.7vw, 2.6rem);
+}
+
+.modelo-texto > span {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--texto-leve);
+}
+
+.modelo-texto b {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+@media (hover: hover) {
+  .modelos a:hover .modelo-bike img {
+    transform: translateX(3%);
+  }
+}
+
+@media (hover: hover) {
+  .modelos a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+}
+
+.modelos a:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--canto-bloco);
+}
+
+/* destaques da semana ------------------------------------------------ */
+#destaques {
+  margin-top: clamp(14px, 1.8vw, 26px);
+}
+
+@media (max-width: 599px) {
+  /* no celular os destaques correm para o lado, com o próximo aparecendo na beirada */
+  #destaques {
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(var(--respiro) * -1);
+    padding-inline: var(--respiro);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--respiro);
+    scrollbar-width: none;
+  }
+
+  #destaques::-webkit-scrollbar {
+    display: none;
+  }
+
+  #destaques > li {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+}
+
+.secao-destaques {
+  padding-top: calc(var(--secao) * 0.86);
+}
+
+/* faixa azul --------------------------------------------------------- */
+.faixa {
+  margin-top: var(--secao);
+  background: var(--chapa);
+  color: var(--na-chapa);
+}
+
+.faixa ul {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 24px;
+  padding: 34px 0;
+}
+
+.faixa li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.faixa .ic {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  stroke-width: 2.4;
+}
+
+.faixa strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 740;
+  font-stretch: var(--esguia);
+  line-height: 1.15;
+}
+
+.faixa small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--na-chapa-leve);
+}
+
+/* painéis: 3 perguntas e oficina ------------------------------------- */
+.paineis {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  padding-top: var(--secao);
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.8vw, 38px);
+  border-radius: var(--canto-bloco);
+  background: var(--cinza);
+}
+
+.painel form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: 24px;
+}
+
+.painel-sub {
+  margin-top: 8px;
+  font-size: 1.06rem;
+}
+
+.perguntas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(16px, 2vw, 28px);
+}
+
+.pergunta legend {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 2.5em;
+  margin-bottom: 14px;
+  color: var(--azul);
+  font-size: 1.12rem;
+  font-weight: 700;
+  font-stretch: var(--media);
+  line-height: 1.2;
+}
+
+.numero {
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--branco);
+  font-size: 18px;
+  font-weight: 760;
+}
+
+.opcoes {
+  display: grid;
+  gap: 7px;
+}
+
+.pergunta .erro {
+  margin-top: 10px;
+}
+
+#quiz .perguntas {
+  margin-bottom: 26px;
+}
+
+.quiz-pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: auto;
+}
+
+.quiz-conta {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: var(--texto-leve);
+}
+
+.quiz-conta .preco {
+  font-size: 2.1rem;
+}
+
+/* as linhas crescem junto com o painel do lado, sem deixar vão antes do total */
+#oficina-casa .servicos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#oficina-casa .servicos li {
+  flex: 1;
+  display: grid;
+  align-content: center;
+}
+
+#oficina-casa .dica {
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  background: var(--branco);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.servicos-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 3px solid var(--azul);
+}
+
+.servicos-total .preco {
+  display: block;
+  font-size: 2.1rem;
+}
+
+.servicos-total small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--texto-leve);
+}
+
+.servicos-total .botao {
+  flex: none;
+}
+
+.servicos-total .elo {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+.respostas {
+  padding-top: clamp(28px, 3vw, 40px);
+  scroll-margin-top: 84px;
+}
+
+.respostas-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.respostas .grade {
+  margin-top: 10px;
+}
+
+.respostas-nada {
+  margin-top: 12px;
+}
+
+/* quase: as que falham em uma resposta só, menores, dizendo em qual */
+.quase {
+  margin-top: clamp(26px, 3vw, 40px);
+}
+
+.quase ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px clamp(16px, 2.2vw, 28px);
+  margin-top: 14px;
+}
+
+.quase a {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 8px 0 12px;
+  border-bottom: 1.5px solid var(--cinza-fio);
+  text-decoration: none;
+}
+
+.quase strong {
+  display: block;
+  font-weight: 640;
+  line-height: 1.25;
+}
+
+.quase em {
+  display: block;
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.35;
+  color: var(--texto-leve);
+}
+
+.quase .numeros {
+  font-weight: 700;
+  font-stretch: var(--esguia);
+  color: var(--azul);
+}
+
+@media (hover: hover) {
+  .quase a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (max-width: 899px) {
+  .quase ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* visite nossa loja -------------------------------------------------- */
+.visita {
+  padding-block: var(--secao);
+  scroll-margin-top: 20px;
+}
+
+.visita-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 36px);
+  align-items: stretch;
+}
+
+.visita-texto {
+  align-self: center;
+}
+
+.visita-texto > p {
+  margin-top: 14px;
+  text-wrap: pretty;
+}
+
+.contato {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.contato li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.35;
+}
+
+.contato .ic {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--azul);
+}
+
+.contato .elo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.visita-foto {
+  position: relative;
+  min-height: 380px;
+}
+
+.visita-foto img,
+.visita-foto .sem-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--canto-bloco);
+}
+
+.sem-foto {
+  display: block;
+  background: var(--cinza);
+}
+
+/* plaquinha da porta, pendurada na foto: diz se está aberta agora */
+.porta {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  left: 28px;
+  padding: 13px 20px 12px;
+  border-radius: 8px;
+  background: var(--chapa);
+  color: var(--na-chapa);
+  box-shadow:
+    inset 0 0 0 4px var(--chapa),
+    inset 0 0 0 6px var(--na-chapa),
+    0 12px 22px -8px rgba(4, 12, 24, 0.6);
+  text-align: center;
+  transform: rotate(-2deg);
+  transform-origin: 50% -34px;
+}
+
+.porta::before,
+.porta::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 35px;
+  background: var(--preto-placa);
+}
+
+.porta::before {
+  left: 22%;
+  transform: rotate(14deg);
+  transform-origin: 50% 100%;
+}
+
+.porta::after {
+  right: 22%;
+  transform: rotate(-14deg);
+  transform-origin: 50% 100%;
+}
+
+.porta strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 820;
+  font-stretch: var(--magra);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.porta small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.convite {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: clamp(24px, 2.4vw, 32px);
+  border-radius: var(--canto-bloco);
+  background: var(--chapa);
+  color: var(--na-chapa);
+}
+
+.convite .titulo {
+  color: var(--na-chapa);
+}
+
+.convite p {
+  margin: 12px 0 22px;
+  text-wrap: balance;
+}
+
+.mapa {
+  width: min(260px, 100%);
+  margin: auto auto 0;
+  padding-top: 24px;
+}
+
+@media (max-width: 1099px) {
+  .modelos {
+    --placa: 122px;
+  }
+
+  .modelo-texto b {
+    display: block;
+  }
+
+  .faixa ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 40px;
+  }
+
+  .paineis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visita-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  .convite {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 32px;
+    place-items: center start;
+  }
+
+  .convite .mapa {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    padding: 0;
+    margin: 0;
+    width: 220px;
+  }
+}
+
+@media (max-width: 759px) {
+  .modelos {
+    display: grid;
+    gap: 30px;
+    margin-top: 44px;
+    padding-inline: var(--respiro);
+  }
+
+  .modelos::before {
+    display: none;
+  }
+
+  .modelos a {
+    display: grid;
+    grid-template-columns: 56% minmax(0, 1fr);
+    align-items: center;
+    text-align: left;
+    border-radius: var(--canto-bloco);
+    background: var(--cinza);
+  }
+
+  .modelo-bike {
+    width: 104%;
+    margin: -26px 0 0 -4%;
+    transform: scale(var(--real));
+    transform-origin: 50% 93%;
+  }
+
+  .modelo-texto {
+    display: block;
+    height: auto;
+    padding: 12px 12px 12px 18px;
+  }
+
+  .modelo-texto strong {
+    font-size: 2.1rem;
+  }
+
+  .modelo-texto > span {
+    display: block;
+  }
+
+  .perguntas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .pergunta legend {
+    min-height: 0;
+  }
+
+  .opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quiz-pe {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 599px) {
+  .faixa ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 30px 0;
+  }
+
+  .painel {
+    margin-inline: calc(var(--respiro) * -0.5);
+    padding: 26px 18px;
+  }
+
+  .servicos-total {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .visita-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visita-foto {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .convite {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .convite .mapa {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 22px auto 0;
+  }
+}

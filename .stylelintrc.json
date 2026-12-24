@@ -1,0 +1,24 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "alpha-value-notation": null,
+    "color-function-alias-notation": null,
+    "color-function-notation": null,
+    "media-feature-range-notation": null,
+    "no-descending-specificity": null,
+    "number-max-precision": null,
+    "property-no-vendor-prefix": null,
+    "value-keyword-case": [
+      "lower",
+      {
+        "camelCaseSvgKeywords": true
+      }
+    ],
+    "length-zero-no-unit": [
+      true,
+      {
+        "ignoreFunctions": ["var"]
+      }
+    ]
+  }
+}
